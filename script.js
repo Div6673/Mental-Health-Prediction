@@ -17,7 +17,7 @@
   /* ---------- 1. Configuration & field definitions ---------- */
 
   const CONFIG = {
-    API_BASE: 'http://127.0.0.1:8000',
+    API_BASE: 'https://mental-health-prediction-ki9j.onrender.com',
     PREDICT_PATH: '/predict',
     TIMEOUT_MS: 30000,
     SCORE_MIN: 1,
