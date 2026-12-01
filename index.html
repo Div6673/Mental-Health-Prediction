@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindPulse – Student Wellbeing Insights</title>
+  <meta name="description" content="MindPulse uses machine learning to estimate a wellbeing score from lifestyle and social-media habits. Educational use only.">
+
+  <!-- Fonts (falls back to system fonts if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#assessment">Skip to assessment</a>
+
+  <!-- ============ A. NAVIGATION ============ -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="MindPulse home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="#DCE8E0"/>
+          <path d="M5 17h5l3-7 4 13 3-9 2 3h5" fill="none" stroke="#3F6A53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>MindPulse</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#assessment">Assessment</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ B. HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Wellbeing insights, powered by machine learning</p>
+          <h1 id="hero-title">Understand how your daily habits relate to your <em>mental wellbeing</em>.</h1>
+          <p class="lead">Answer a few gentle questions about your routine, sleep and social-media use. Our trained model estimates a wellbeing score in under a minute – no sign-up, no judgement.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#assessment" id="startBtn">Start assessment</a>
+            <a class="btn btn-ghost btn-lg" href="#how-it-works">How it works</a>
+          </div>
+          <ul class="trust-list" aria-label="Key facts">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>About 2 minutes</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>12 simple questions</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Educational use only</li>
+          </ul>
+        </div>
+
+        <!-- Inline SVG illustration -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 520 480" role="img" focusable="false">
+            <defs>
+              <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#E4DEF5"/><stop offset="1" stop-color="#D5E5F3"/>
+              </linearGradient>
+              <linearGradient id="gHillA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#B9D1C2"/><stop offset="1" stop-color="#9CBDA9"/>
+              </linearGradient>
+              <linearGradient id="gHillB" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8FB19C"/><stop offset="1" stop-color="#76A08A"/>
+              </linearGradient>
+            </defs>
+            <path class="blob" d="M96 120c60-80 190-96 285-45s118 150 84 240-143 135-247 118S18 337 30 238c6-47 29-81 66-118z" fill="url(#gSky)"/>
+            <circle class="sun" cx="352" cy="150" r="54" fill="#F6E7C8"/>
+            <circle cx="352" cy="150" r="80" fill="#FBEFD2" opacity=".6"/>
+            <g class="cloud" fill="#FFFFFF" opacity=".9">
+              <ellipse cx="140" cy="130" rx="42" ry="15"/><ellipse cx="166" cy="118" rx="26" ry="14"/><ellipse cx="116" cy="120" rx="22" ry="11"/>
+            </g>
+            <clipPath id="hillClip"><rect x="30" y="250" width="455" height="215" rx="56"/></clipPath>
+            <g clip-path="url(#hillClip)">
+            <path d="M40 370c70-70 150-82 230-48s150 40 215-16v110c0 30-20 50-50 50H90c-30 0-50-20-50-50z" fill="url(#gHillA)"/>
+            <path d="M30 410c80-50 160-52 240-18s150 28 225-22v80c0 34-24 56-56 56H86c-34 0-56-22-56-56z" fill="url(#gHillB)"/>
+            </g>
+            <!-- plant -->
+            <g class="plant">
+              <path d="M258 392v-96" stroke="#4F7F66" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <path d="M258 330c-44 2-62-26-60-52 40-2 64 16 60 52z" fill="#6FA487"/>
+              <path d="M258 304c38-2 58-30 54-58-38 0-60 22-54 58z" fill="#8DBBA0"/>
+              <path d="M258 296c-18-10-24-34-14-56 22 8 30 30 14 56z" fill="#A8CFB8"/>
+              <path d="M226 392h64l-8 34h-48z" fill="#C9BDEA"/>
+              <rect x="222" y="386" width="72" height="12" rx="6" fill="#B9ABE0"/>
+            </g>
+            <!-- floating shapes -->
+            <circle class="float f1" cx="86" cy="260" r="10" fill="#C9BDEA"/>
+            <circle class="float f2" cx="440" cy="300" r="8" fill="#B8D3EA"/>
+            <circle class="float f3" cx="410" cy="64" r="6" fill="#A8CFB8"/>
+            <path class="float f2" d="M70 196l7 14 15 2-11 11 3 15-14-8-14 8 3-15-11-11 15-2z" fill="#F3DFA8"/>
+            <!-- pulse card -->
+            <g class="pulse-card">
+              <rect x="318" y="320" width="150" height="64" rx="18" fill="#FFFFFF" opacity=".95"/>
+              <path d="M334 354h18l9-20 12 38 10-26 6 8h20" fill="none" stroke="#4F7F66" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="452" cy="338" r="4" fill="#C9BDEA"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ C. ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">About the project</p>
+          <h2 id="about-title">Turning everyday habits into gentle, data-driven insight</h2>
+          <p class="section-lead">MindPulse is a student-focused project exploring how screen time, sleep, study, activity and stress are linked to self-reported mental wellbeing.</p>
+        </header>
+
+        <div class="card-grid">
+          <article class="card feature">
+            <div class="icon-bubble sage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v1a4 4 0 0 0-2 7 4 4 0 0 0 5 4h4a4 4 0 0 0 5-4 4 4 0 0 0-2-7V8a5 5 0 0 0-5-5z"/><path d="M12 8v8M9 12h6"/></svg></div>
+            <h3>Learns from real patterns</h3>
+            <p>A Random Forest model was trained on a survey dataset of students. It learned how combinations of habits tend to relate to wellbeing scores.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-bubble lavender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+            <h3>Analyses your answers</h3>
+            <p>Your inputs are cleaned, scaled and encoded exactly as they were during training, then passed to the model to produce a single estimated score.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-bubble blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Private by design</h3>
+            <p>Nothing is stored in the browser. Answers are sent only to the prediction service you run, to calculate your result.</p>
+          </article>
+        </div>
+
+        <aside class="disclaimer" role="note" aria-label="Important disclaimer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+          <p><strong>Educational and informational use only.</strong> MindPulse is not a medical device and does not provide a clinical diagnosis, treatment or professional advice. If you are worried about your mental health, please talk to a qualified professional.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ D. ASSESSMENT ============ -->
+    <section class="section section-tint" id="assessment" aria-labelledby="assess-title">
+      <div class="container narrow">
+        <header class="section-head">
+          <p class="eyebrow">Assessment</p>
+          <h2 id="assess-title">Tell us about your routine</h2>
+          <p class="section-lead">There are no right or wrong answers. Be as accurate as you can – estimates are fine.</p>
+          <p class="api-status" id="apiStatus" role="status" aria-live="polite">
+            <span class="dot" aria-hidden="true"></span><span id="apiStatusText">Checking prediction service…</span>
+          </p>
+        </header>
+
+        <div class="assess-card card" id="assessCard">
+          <!-- Progress -->
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="progressLabel">Step 1 of 5</span>
+              <span id="progressTitle">About you</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-label="Assessment progress" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <ol class="stepper" id="stepper" aria-hidden="true">
+              <li class="active">About you</li>
+              <li>Social media</li>
+              <li>Daily routine</li>
+              <li>Stress</li>
+              <li>Review</li>
+            </ol>
+          </div>
+
+          <!-- Form -->
+          <form id="assessForm" novalidate autocomplete="off">
+            <!-- STEP 1 -->
+            <section class="step is-active" data-step="1" aria-labelledby="s1-title">
+              <h3 id="s1-title" tabindex="-1">About you</h3>
+              <p class="step-intro">A little background helps the model place your answers in context.</p>
+
+              <div class="field" data-field="age">
+                <label for="age">Age <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="age-hint">Your age in years (10–100).</p>
+                <input type="number" id="age" name="age" inputmode="numeric" min="10" max="100" step="1" placeholder="e.g. 20" aria-describedby="age-hint age-error" required>
+                <p class="field-error" id="age-error" role="alert"></p>
+              </div>
+
+              <fieldset class="field" data-field="gender">
+                <legend>Gender <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choice-grid cols-2">
+                  <label class="choice"><input type="radio" name="gender" value="male" aria-describedby="gender-error"><span class="choice-body">Male</span></label>
+                  <label class="choice"><input type="radio" name="gender" value="female" aria-describedby="gender-error"><span class="choice-body">Female</span></label>
+                </div>
+                <p class="field-error" id="gender-error" role="alert"></p>
+              </fieldset>
+
+              <div class="field" data-field="country">
+                <label for="country">Country <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="country-hint">The model recognises these countries; anywhere else is grouped as “Other”.</p>
+                <select id="country" name="country" aria-describedby="country-hint country-error" required>
+                  <option value="" selected disabled>Select your country</option>
+                  <option>India</option><option>USA</option><option>Canada</option><option>Australia</option>
+                  <option>UK</option><option>Germany</option><option>Mexico</option><option>Turkey</option>
+                  <option>France</option><option>Other</option>
+                </select>
+                <p class="field-error" id="country-error" role="alert"></p>
+              </div>
+
+              <fieldset class="field" data-field="academic_level">
+                <legend>Academic level <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choice-grid cols-3">
+                  <label class="choice"><input type="radio" name="academic_level" value="High School" aria-describedby="academic_level-error"><span class="choice-body">High School</span></label>
+                  <label class="choice"><input type="radio" name="academic_level" value="Undergraduate" aria-describedby="academic_level-error"><span class="choice-body">Undergraduate</span></label>
+                  <label class="choice"><input type="radio" name="academic_level" value="Graduate" aria-describedby="academic_level-error"><span class="choice-body">Graduate</span></label>
+                </div>
+                <p class="field-error" id="academic_level-error" role="alert"></p>
+              </fieldset>
+            </section>
+
+            <!-- STEP 2 -->
+            <section class="step" data-step="2" aria-labelledby="s2-title" hidden>
+              <h3 id="s2-title" tabindex="-1">Social media habits</h3>
+              <p class="step-intro">How you use social platforms day to day.</p>
+
+              <div class="field" data-field="most_used_platform">
+                <label for="most_used_platform">Most-used platform <span class="req" aria-hidden="true">*</span></label>
+                <select id="most_used_platform" name="most_used_platform" aria-describedby="most_used_platform-error" required>
+                  <option value="" selected disabled>Select a platform</option>
+                  <option>Instagram</option><option>TikTok</option><option>YouTube</option><option>WhatsApp</option>
+                  <option>Facebook</option><option>Snapchat</option><option>Twitter</option><option>LinkedIn</option>
+                  <option>LINE</option><option>KakaoTalk</option><option>VKontakte</option><option>WeChat</option>
+                </select>
+                <p class="field-error" id="most_used_platform-error" role="alert"></p>
+              </div>
+
+              <fieldset class="field" data-field="purpose_of_use">
+                <legend>Main purpose of use <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choice-grid cols-2">
+                  <label class="choice"><input type="radio" name="purpose_of_use" value="Entertainment" aria-describedby="purpose_of_use-error"><span class="choice-body">Entertainment</span></label>
+                  <label class="choice"><input type="radio" name="purpose_of_use" value="Networking" aria-describedby="purpose_of_use-error"><span class="choice-body">Networking</span></label>
+                  <label class="choice"><input type="radio" name="purpose_of_use" value="Education" aria-describedby="purpose_of_use-error"><span class="choice-body">Education</span></label>
+                  <label class="choice"><input type="radio" name="purpose_of_use" value="News" aria-describedby="purpose_of_use-error"><span class="choice-body">News</span></label>
+                </div>
+                <p class="field-error" id="purpose_of_use-error" role="alert"></p>
+              </fieldset>
+
+              <div class="field" data-field="avg_daily_usage_hours">
+                <label for="avg_daily_usage_hours">Average daily usage (hours) <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="avg_daily_usage_hours-hint">Time spent on social media per day (0–24). Decimals like 2.5 are fine.</p>
+                <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" inputmode="decimal" min="0" max="24" step="0.1" placeholder="e.g. 4.5" aria-describedby="avg_daily_usage_hours-hint avg_daily_usage_hours-error" required>
+                <p class="field-error" id="avg_daily_usage_hours-error" role="alert"></p>
+              </div>
+
+              <div class="field" data-field="daily_unlocks">
+                <label for="daily_unlocks">Daily phone unlocks <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="daily_unlocks-hint">Roughly how many times you unlock your phone per day (whole number, 0 or more).</p>
+                <input type="number" id="daily_unlocks" name="daily_unlocks" inputmode="numeric" min="0" step="1" placeholder="e.g. 60" aria-describedby="daily_unlocks-hint daily_unlocks-error" required>
+                <p class="field-error" id="daily_unlocks-error" role="alert"></p>
+              </div>
+            </section>
+
+            <!-- STEP 3 -->
+            <section class="step" data-step="3" aria-labelledby="s3-title" hidden>
+              <h3 id="s3-title" tabindex="-1">Daily routine</h3>
+              <p class="step-intro">Study, movement and rest – typical hours on an ordinary day (0–24).</p>
+
+              <div class="field" data-field="study_hours">
+                <label for="study_hours">Study hours per day <span class="req" aria-hidden="true">*</span></label>
+                <input type="number" id="study_hours" name="study_hours" inputmode="decimal" min="0" max="24" step="0.1" placeholder="e.g. 3" aria-describedby="study_hours-error" required>
+                <p class="field-error" id="study_hours-error" role="alert"></p>
+              </div>
+
+              <div class="field" data-field="physical_activity_hours">
+                <label for="physical_activity_hours">Physical activity hours per day <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="physical_activity_hours-hint">Exercise, sport, walking or any active movement.</p>
+                <input type="number" id="physical_activity_hours" name="physical_activity_hours" inputmode="decimal" min="0" max="24" step="0.1" placeholder="e.g. 1" aria-describedby="physical_activity_hours-hint physical_activity_hours-error" required>
+                <p class="field-error" id="physical_activity_hours-error" role="alert"></p>
+              </div>
+
+              <div class="field" data-field="sleep_hours_per_night">
+                <label for="sleep_hours_per_night">Sleep hours per night <span class="req" aria-hidden="true">*</span></label>
+                <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" inputmode="decimal" min="0" max="24" step="0.1" placeholder="e.g. 7" aria-describedby="sleep_hours_per_night-error" required>
+                <p class="field-error" id="sleep_hours_per_night-error" role="alert"></p>
+              </div>
+            </section>
+
+            <!-- STEP 4 -->
+            <section class="step" data-step="4" aria-labelledby="s4-title" hidden>
+              <h3 id="s4-title" tabindex="-1">Stress level</h3>
+              <p class="step-intro">How would you describe your stress over the past few weeks?</p>
+
+              <fieldset class="field" data-field="stress_level">
+                <legend class="visually-hidden">Stress level</legend>
+                <div class="choice-grid cols-2 stress-grid">
+                  <label class="choice"><input type="radio" name="stress_level" value="Low" aria-describedby="stress_level-error"><span class="choice-body"><b>Low</b><small>Mostly calm and in control</small></span></label>
+                  <label class="choice"><input type="radio" name="stress_level" value="Medium" aria-describedby="stress_level-error"><span class="choice-body"><b>Medium</b><small>Some pressure, manageable</small></span></label>
+                  <label class="choice"><input type="radio" name="stress_level" value="High" aria-describedby="stress_level-error"><span class="choice-body"><b>High</b><small>Often feeling overloaded</small></span></label>
+                  <label class="choice"><input type="radio" name="stress_level" value="Very High" aria-describedby="stress_level-error"><span class="choice-body"><b>Very High</b><small>Constant, hard to cope with</small></span></label>
+                </div>
+                <p class="field-error" id="stress_level-error" role="alert"></p>
+              </fieldset>
+            </section>
+
+            <!-- STEP 5 -->
+            <section class="step" data-step="5" aria-labelledby="s5-title" hidden>
+              <h3 id="s5-title" tabindex="-1">Review your answers</h3>
+              <p class="step-intro">Check everything looks right, then get your result. You can go back to change anything.</p>
+              <dl class="review" id="reviewList"></dl>
+              <p class="form-error" id="formError" role="alert" hidden></p>
+            </section>
+
+            <!-- Controls -->
+            <div class="form-nav">
+              <button type="button" class="btn btn-ghost" id="prevBtn">← Previous</button>
+              <button type="button" class="btn btn-text" id="resetBtn">Reset</button>
+              <button type="button" class="btn btn-primary" id="nextBtn">Next →</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn" hidden>
+                <span class="btn-label">Get my result</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Loading overlay -->
+          <div class="loading" id="loading" hidden aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Analysing your answers…</p>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="result-card card" id="resultCard" hidden aria-labelledby="result-title">
+          <p class="eyebrow">Your result</p>
+          <h3 id="result-title" tabindex="-1">Estimated wellbeing score</h3>
+
+          <div class="gauge" aria-hidden="true">
+            <svg viewBox="0 0 200 120" focusable="false">
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#C9BDEA"/><stop offset=".5" stop-color="#B8D3EA"/><stop offset="1" stop-color="#8FBFA2"/>
+                </linearGradient>
+              </defs>
+              <path id="gaugeTrack" d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="#E7E3D8" stroke-width="16" stroke-linecap="round"/>
+              <path id="gaugeFill" d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="url(#gaugeGrad)" stroke-width="16" stroke-linecap="round"/>
+              <circle id="gaugeMarker" r="9" fill="#fff" stroke="#3F6A53" stroke-width="3.5"/>
+            </svg>
+            <div class="gauge-value">
+              <span id="scoreValue">–</span><span class="gauge-max">/ 10</span>
+            </div>
+            <div class="gauge-scale"><span>1</span><span>10</span></div>
+          </div>
+
+          <p class="score-band" id="scoreBand"></p>
+          <p class="result-text" id="resultText"></p>
+
+          <div class="result-note">
+            <h4>What does this mean?</h4>
+            <p>The score is a model estimate on a 1–10 scale, where higher values generally reflect better self-reported wellbeing in the data the model learned from. It compares your answers with patterns from other students – it cannot know your personal circumstances.</p>
+          </div>
+
+          <aside class="disclaimer small" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            <p><strong>This is not a medical diagnosis.</strong> It is an educational estimate only. If you are concerned about how you feel, please speak with a qualified health professional or someone you trust.</p>
+          </aside>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="retakeBtn">Retake assessment</button>
+            <button type="button" class="btn btn-ghost" id="editBtn">Edit my answers</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">From your answers to an estimated score</h2>
+        </header>
+        <ol class="how-grid">
+          <li class="card how-step"><span class="how-num">1</span><h3>Answer the questions</h3><p>Share your habits across five short steps. Every field is validated before it is sent.</p></li>
+          <li class="card how-step"><span class="how-num">2</span><h3>Secure request</h3><p>Your browser sends the answers as JSON to the FastAPI prediction endpoint.</p></li>
+          <li class="card how-step"><span class="how-num">3</span><h3>Model prediction</h3><p>The server prepares the data and a trained Random Forest model estimates your score.</p></li>
+          <li class="card how-step"><span class="how-num">4</span><h3>See your result</h3><p>The exact score returned by the model is shown with a plain-language explanation.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section-tint" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Questions, feedback &amp; support</h2>
+        </header>
+        <div class="card-grid two">
+          <article class="card feature">
+            <div class="icon-bubble lavender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
+            <h3>About this project</h3>
+            <p>MindPulse is a machine-learning portfolio project. Feedback and ideas are welcome – reach the developer through the profile or repository where you found this project.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-bubble sage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-9-9.2C1.8 8 4 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 3 0 5.200 3 4 6.800C19 16.600 12 21 12 21z"/></svg></div>
+            <h3>Need support?</h3>
+            <p>If you are struggling, please contact a licensed professional, your doctor, or a local helpline. In an emergency, call your local emergency number straight away.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> MindPulse. Educational project – not a medical service.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast notifications -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
